@@ -1,0 +1,220 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import ReactQuill from "react-quill-new";
+import "react-quill-new/dist/quill.snow.css";
+import axiosInstance from "../api/axios";
+import { toast } from "react-toastify";
+import getErrorMessage from "../utils/errorHandler";
+import {
+  FiUpload,
+  FiLoader,
+  FiArrowLeft,
+  FiImage,
+} from "react-icons/fi";
+
+/* ================= QUILL TOOLBAR ================= */
+const quillModules = {
+  toolbar: [
+    [{ header: [1, 2, 3, false] }],
+    ["bold", "italic", "underline", "strike"],
+    [{ list: "ordered" }, { list: "bullet" }],
+    ["blockquote", "code-block"],
+    ["link"],
+    ["clean"],
+  ],
+};
+
+/* ================= HELPERS ================= */
+const stripHtml = (html) =>
+  html.replace(/<(.|\n)*?>/g, "").trim();
+
+const CreatePostPage = () => {
+  const navigate = useNavigate();
+
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+  const [image, setImage] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  /* ================= IMAGE HANDLER ================= */
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Only image files are allowed");
+      return;
+    }
+
+    setImage(file);
+    setPreview(URL.createObjectURL(file));
+  };
+
+  /* ================= FRONTEND VALIDATION ================= */
+  const validateForm = () => {
+    if (!title.trim()) {
+      toast.error("Title is required");
+      return false;
+    }
+
+    if (title.trim().length < 10) {
+      toast.error("Title must be at least 10 characters long");
+      return false;
+    }
+
+    const plainText = stripHtml(content);
+    if (!plainText) {
+      toast.error("Content is required");
+      return false;
+    }
+
+    if (plainText.length < 100) {
+      toast.error("Content must be at least 100 characters long");
+      return false;
+    }
+
+    if (!image) {
+      toast.error("Featured image is required");
+      return false;
+    }
+
+    return true;
+  };
+
+  /* ================= SUBMIT HANDLER ================= */
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    try {
+      setLoading(true);
+
+      const formData = new FormData();
+      formData.append("title", title.trim());
+      formData.append("content", content);
+      formData.append("featuredImage", image);
+
+      await axiosInstance.post("/blog/create", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+
+      toast.success("Blog published successfully");
+      navigate("/dashboard");
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section className="min-h-screen bg-slate-100 dark:bg-[#0F172B] py-10">
+      <div className="max-w-6xl mx-auto px-4">
+        {/* ================= HEADER ================= */}
+        <div className="flex items-center gap-3 mb-8">
+          <button
+            onClick={() => navigate(-1)}
+            className="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition"
+          >
+            <FiArrowLeft className="text-xl" />
+          </button>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
+            Create New Blog
+          </h1>
+        </div>
+
+        <form
+          onSubmit={handleSubmit}
+          className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+        >
+          {/* ================= LEFT ================= */}
+          <div className="lg:col-span-2 bg-white dark:bg-[#1D293D] rounded-2xl shadow border border-slate-200 dark:border-slate-700 p-6 space-y-6">
+            {/* TITLE */}
+            <div>
+              <label className="block mb-2 font-medium text-slate-700 dark:text-slate-200">
+                Blog Title
+              </label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Minimum 10 characters"
+                className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none"
+              />
+            </div>
+
+            {/* CONTENT */}
+            <div>
+              <label className="block mb-2 font-medium text-slate-700 dark:text-slate-200">
+                Blog Content
+              </label>
+              <ReactQuill
+                theme="snow"
+                value={content}
+                onChange={setContent}
+                modules={quillModules}
+                className="bg-white dark:bg-slate-800 dark:text-white rounded-lg"
+              />
+              <p className="mt-2 text-sm text-slate-500">
+                Minimum 100 characters required
+              </p>
+            </div>
+          </div>
+
+          {/* ================= RIGHT ================= */}
+          <div className="bg-white dark:bg-[#1D293D] rounded-2xl shadow border border-slate-200 dark:border-slate-700 p-6 space-y-6">
+            <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+              Featured Image
+            </h3>
+
+            <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+              {preview ? (
+                <img
+                  src={preview}
+                  alt="Preview"
+                  className="rounded-lg object-cover w-full h-48"
+                />
+              ) : (
+                <div className="py-10 text-slate-500 dark:text-slate-400">
+                  <FiImage className="mx-auto text-4xl mb-2" />
+                  <p>No image selected</p>
+                  <p className="text-sm">Recommended: 1200 × 628</p>
+                </div>
+              )}
+
+              <label className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg cursor-pointer hover:bg-indigo-700 transition">
+                <FiUpload />
+                Upload Image
+                <input
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={handleImageChange}
+                />
+              </label>
+            </div>
+
+            {/* SUBMIT */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-semibold transition disabled:opacity-70"
+            >
+              {loading ? (
+                <>
+                  <FiLoader className="animate-spin" />
+                  Publishing...
+                </>
+              ) : (
+                "Publish Blog"
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+};
+
+export default CreatePostPage;

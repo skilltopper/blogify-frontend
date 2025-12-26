@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+/* ================= React Quill Dark Mode ================= */
+.dark .ql-toolbar {
+  background-color: #1e293b; /* slate-800 */
+  border-color: #334155; /* slate-700 */
+}
+
+.dark .ql-container {
+  background-color: #0f172a; /* slate-900 */
+  border-color: #334155;
+}
+
+.dark .ql-editor {
+  color: #e5e7eb; /* text-slate-200 */
+}
+
+.dark .ql-editor::before {
+  color: #94a3b8; /* placeholder color */
+}
+
+/* Toolbar buttons */
+.dark .ql-toolbar .ql-stroke {
+  stroke: #e5e7eb;
+}
+
+.dark .ql-toolbar .ql-fill {
+  fill: #e5e7eb;
+}
+
+.dark .ql-toolbar .ql-picker {
+  color: #e5e7eb;
+}
+
+/* Active / Hover state */
+.dark .ql-toolbar button:hover,
+.dark .ql-toolbar button.ql-active {
+  background-color: #334155; /* slate-700 */
+}
+
+/* Dropdown menu */
+.dark .ql-picker-options {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.dark .ql-picker-item {
+  color: #e5e7eb;
+}
+
+.dark .ql-picker-item:hover {
+  background-color: #334155;
+}
+
+.dark .ql-toolbar button {
+  width: 32px;
+  height: 32px;
+}
+
+.ql-toolbar {
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+
+.ql-container {
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.ql-container {
+  height: 250px;        /* Fixed editor height */
+}
+
+.ql-editor {
+  min-height: 250px;    /* Initial visible height */
+  max-height: 250px;    /* Prevent growing */
+  overflow-y: auto;     /* Enable vertical scrollbar */
+  padding-right: 12px;  /* Space so scrollbar doesn't overlap text */
+}
+
+/* ================= ReactQuill Scrollbar Theme ================= */
+.ql-editor {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #6366f1 #e5e7eb; /* thumb | track */
+}
+
+/* Chrome / Edge / Safari */
+.ql-editor::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ql-editor::-webkit-scrollbar-track {
+  background: #e5e7eb; /* slate-200 */
+  border-radius: 10px;
+}
+
+.ql-editor::-webkit-scrollbar-thumb {
+  background-color: #6366f1; /* indigo-500 */
+  border-radius: 10px;
+  border: 2px solid #e5e7eb;
+}
+
+.ql-editor::-webkit-scrollbar-thumb:hover {
+  background-color: #4f46e5; /* indigo-600 */
+}
+
+/* ================= DARK MODE ================= */
+.dark .ql-editor {
+  scrollbar-color: #818cf8 #0f172a; /* thumb | track */
+}
+
+.dark .ql-editor::-webkit-scrollbar-track {
+  background: #0f172a; /* slate-900 */
+}
+
+.dark .ql-editor::-webkit-scrollbar-thumb {
+  background-color: #818cf8; /* indigo-400 */
+  border: 2px solid #0f172a;
+}
+
+.dark .ql-editor::-webkit-scrollbar-thumb:hover {
+  background-color: #6366f1; /* indigo-500 */
+}
+
+
+.dark .ql-snow .ql-picker-options {
+  background-color: #1e293b; /* slate-800 */
+}
+
+
+
+
+
+
+
+
+.blog-content h1,
+.blog-content h2,
+.blog-content h3 {
+  font-weight: 700;
+  margin: 1.5rem 0 1rem;
+}
+
+.blog-content p {
+  margin: 1rem 0;
+}
+
+.blog-content ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.blog-content ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.blog-content li {
+  margin: 0.5rem 0;
+}
+
+.blog-content .code-block {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 0.875rem;
+  margin: 1.25rem 0;
+}
+
+.dark .blog-content .code-block {
+  background: #020617;
+}
+
+.blog-content blockquote {
+  border-left: 4px solid #6366f1;
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  background: #f1f5f9;
+  border-radius: 0.5rem;
+}
+
+.dark .blog-content blockquote {
+  background: #020617;
+}
+
+.blog-content img {
+  border-radius: 1rem;
+  margin: 1.5rem 0;
+  max-width: 100%;
+}
+
+
+
+.blog-content {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Headings */
+.blog-content h1,
+.blog-content h2,
+.blog-content h3,
+.blog-content h4 {
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Paragraph */
+.blog-content p {
+  margin: 0.75rem 0;
+}
+
+/* Links */
+.blog-content a {
+  color: #4f46e5;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+/* Images */
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Code block */
+.blog-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Inline code */
+.blog-content code {
+  background: rgba(0,0,0,0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Tables */
+.blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto;
+  display: block;
+}
+
+.blog-content th,
+.blog-content td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
